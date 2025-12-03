@@ -43,8 +43,8 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
       // Send data to backend
       // IMPORTANT: Replace 'YOUR_VERCEL_BACKEND_URL_HERE' with your actual Vercel backend URL
-    //   const backendUrl = 'https://aapkizameen-mail-server.vercel.app';
-      const backendUrl = 'http://localhost:5000'; // For local testing
+      const backendUrl = 'https://aapkizameen-mail-server.vercel.app';
+    //   const backendUrl = 'http://localhost:5000'; // For local testing
       const apiUrl = `${backendUrl}/api/contact`; // Ensure your Vercel backend has an /api/contact endpoint
       
       const response = await fetch(apiUrl, {
