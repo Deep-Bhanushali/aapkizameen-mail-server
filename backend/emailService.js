@@ -7,14 +7,13 @@ dotenv.config();
 const transporter = nodemailer.createTransport({
   host: process.env.EMAIL_HOST,
   port: parseInt(process.env.EMAIL_PORT, 10),
-  secure: process.env.EMAIL_PORT === '465', // true for 465, false for other ports
+  secure: true, // true for 465 (SSL), false for 587 (TLS)
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASSWORD
   },
-  // For Gmail, you might need to use less secure app settings or app-specific password
-  logger: process.env.NODE_ENV === 'development',
-  debug: process.env.NODE_ENV === 'development'
+  logger: true,
+  debug: true
 });
 
 // Verify transporter configuration on startup
@@ -238,19 +237,24 @@ AapkiZameen Team
   } : null;
 
   try {
+    console.log('📧 Attempting to send admin email to:', adminMailOptions.to);
     // Send email to admin
-    await transporter.sendMail(adminMailOptions);
+    const adminResponse = await transporter.sendMail(adminMailOptions);
     console.log('✅ Admin notification sent successfully');
+    console.log('📮 Message ID:', adminResponse.messageId);
 
     // Send confirmation email to customer if email provided
     if (customerMailOptions) {
-      await transporter.sendMail(customerMailOptions);
+      console.log('📧 Attempting to send customer email to:', customerMailOptions.to);
+      const customerResponse = await transporter.sendMail(customerMailOptions);
       console.log('✅ Customer confirmation sent successfully');
+      console.log('📮 Message ID:', customerResponse.messageId);
     }
 
     return true;
   } catch (error) {
     console.error('❌ Email sending error:', error);
+    console.error('Error details:', error.response || error.message);
     throw new Error(`Failed to send email: ${error.message}`);
   }
 }
